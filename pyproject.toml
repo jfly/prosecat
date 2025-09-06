@@ -1,0 +1,38 @@
+[project]
+name = "prosecat"
+version = "0.1.0"
+description = "Use Treesitter to print out only the prose in a given file"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.17.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-cov>=6.0.0",
+]
+
+[project.scripts]
+prosecat = "prosecat.cli:app"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.pytest.ini_options]
+# Always print a full diff on assertion failures.
+verbosity_assertions = 2
+addopts = [
+    # https://docs.pytest.org/en/stable/explanation/goodpractices.html#which-import-mode
+    "--import-mode=importlib",
+    "--cov=src",
+]
+# Treat warnings as errors.
+filterwarnings = [
+    "error",
+]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
