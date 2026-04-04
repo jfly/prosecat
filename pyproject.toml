@@ -5,6 +5,8 @@ description = "Use Treesitter to print out only the prose in a given file"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "tree-sitter>=0.25.1",
+    "tree-sitter-python", #<<< pkgs.vimPlugins.nvim-treesitter.builtGrammars >>>
     "typer>=0.17.4",
 ]
 
